@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - FitFlix</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF3EB;
+        }
+        .form-container {
+            background: linear-gradient(rgba(139, 90, 43, 0.9), rgba(139, 90, 43, 0.7));
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="form-container text-white rounded-xl shadow-2xl overflow-hidden">
+                <div class="p-8">
+                    <div class="text-center mb-8">
+                        <i data-feather="activity" class="w-12 h-12 mx-auto mb-4"></i>
+                        <h1 class="text-2xl font-bold">تسجيل الدخول</h1>
+                        <p class="text-white text-opacity-80">املأ المعلومات لتسجيل حساب جديد</p>
+                    </div>
+                    <form id="loginForm" class="space-y-6" onsubmit="return validateForm()">
+<div>
+                            <label for="name" class="block mb-2">الاسم الكامل</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block mb-2">رقم الهاتف</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        
+                        <div>
+                            <label for="weight" class="block mb-2">الوزن (كجم)</label>
+                            <input type="number" id="weight" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        
+                        <div>
+                            <label class="block mb-2">الجنس</label>
+                            <div class="flex space-x-4 rtl:space-x-reverse">
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="male" class="mr-2" checked>
+                                    ذكر
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="female" class="mr-2">
+                                    أنثى
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="instagram" class="block mb-2">اسم المستخدم في الإنستغرام</label>
+                            <input type="text" id="instagram" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        
+                        <div>
+                            <label for="goal" class="block mb-2">الهدف</label>
+                            <select id="goal" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                                <option value="bulking">تضخيم</option>
+                                <option value="cutting">تنشيف</option>
+                                <option value="building">بناء عضل</option>
+                                <option value="weight-loss">خسارة وزن</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block mb-2">البريد الإلكتروني</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-secondary text-primary font-bold py-3 px-4 rounded-lg hover:bg-opacity-90 transition duration-300">
+                            تسجيل الدخول
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="px-8 py-4 bg-primary bg-opacity-50 text-center">
+                    <p>لديك حساب بالفعل؟ <a href="#" class="text-secondary font-bold hover:underline">سجل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            let errorElement = field.nextElementSibling;
+            
+            if (!errorElement || !errorElement.classList.contains('error-message')) {
+                errorElement = document.createElement('div');
+                errorElement.className = 'error-message text-red-300 text-sm mt-1';
+                field.parentNode.appendChild(errorElement);
+            }
+            
+            errorElement.textContent = message;
+            field.classList.add('border-red-500');
+        }
+
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.classList.remove('border-red-500');
+            const errorElement = field.nextElementSibling;
+            if (errorElement && errorElement.classList.contains('error-message')) {
+                errorElement.remove();
+            }
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            // Validate name
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                showError('name', 'الرجاء إدخال الاسم الكامل');
+                isValid = false;
+            } else {
+                clearError('name');
+            }
+
+            // Validate phone
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^(\+964|0)?[7-9][0-9]{9}$/;
+            if (!phone) {
+                showError('phone', 'الرجاء إدخال رقم الهاتف');
+                isValid = false;
+            } else if (!phoneRegex.test(phone)) {
+                showError('phone', 'رقم الهاتف غير صحيح');
+                isValid = false;
+            } else {
+                clearError('phone');
+            }
+
+            // Validate weight
+            const weight = document.getElementById('weight').value;
+            if (!weight) {
+                showError('weight', 'الرجاء إدخال الوزن');
+                isValid = false;
+            } else if (weight < 30 || weight > 300) {
+                showError('weight', 'الرجاء إدخال وزن صحيح (30-300 كجم)');
+                isValid = false;
+            } else {
+                clearError('weight');
+            }
+
+            // Validate instagram
+            const instagram = document.getElementById('instagram').value.trim();
+            if (!instagram) {
+                showError('instagram', 'الرجاء إدخال اسم المستخدم');
+                isValid = false;
+            } else {
+                clearError('instagram');
+            }
+
+            // Validate email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showError('email', 'الرجاء إدخال البريد الإلكتروني');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('email', 'البريد الإلكتروني غير صحيح');
+                isValid = false;
+            } else {
+                clearError('email');
+            }
+
+            if (!isValid) {
+                return false;
+            }
+
+            // If all validations pass
+            const userData = {
+                name: name,
+                phone: phone,
+                weight: weight,
+                gender: document.querySelector('input[name="gender"]:checked').value,
+                instagram: instagram,
+                goal: document.getElementById('goal').value,
+                email: email
+            };
+            
+            // Save user to localStorage
+            localStorage.setItem('user', JSON.stringify(userData));
+            
+            console.log('User data to be sent:', userData);
+            sendRegistrationEmail(userData);
+            window.location.href = '/';
+            
+            return false; // Prevent default form submission
+        }
+        
+        function sendRegistrationEmail(user) {
+            console.log('Email sent to 3dholat@gmail.com with user details:', user);
+        }
+        
+        // Add input event listeners to clear errors when typing
+        document.getElementById('name').addEventListener('input', () => clearError('name'));
+        document.getElementById('phone').addEventListener('input', () => clearError('phone'));
+        document.getElementById('weight').addEventListener('input', () => clearError('weight'));
+        document.getElementById('instagram').addEventListener('input', () => clearError('instagram'));
+        document.getElementById('email').addEventListener('input', () => clearError('email'));
+        
+        feather.replace();
+</script>
+</body>
+</html>
